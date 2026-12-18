@@ -38,7 +38,8 @@ function showLive(){
     (f?' Live base quote '+money(f.base)+(f.driver?'. Largest correction input: '+safe(drivers[f.driver]||f.driver)+'.':'.'):''));
   const dev=L.development||{},near=[1,3,7,14,30].reduce((a,b)=>Math.abs(b-settings.h)<Math.abs(a-settings.h)?b:a),e=dev[near];
   html('liveEvidence',e?'Development check (Jan–Jun 2026, '+Number(e.v2.cases).toLocaleString()+' cases at '+near+' days): this residual-correction model reduced log error by '+colored(e.v2.skill,percent(e.v2.skill))+
-    ' against an unchanged price. Direct learning with the same inputs: '+colored(e.full_direct.skill,percent(e.full_direct.skill))+'. Price-only boosting: '+colored(e.price.skill,percent(e.price.skill))+'.':'');
+    ' against an unchanged price. Direct learning with the same inputs: '+colored(e.full_direct.skill,percent(e.full_direct.skill))+'. Price-only boosting: '+colored(e.price.skill,percent(e.price.skill))+'.'+
+    (+e.full_direct.skill>+e.v2.skill?' Direct learning did better in this check. The live model is not switched on development results: a change would be a new model version and needs its own prospective test (Study B).':''):'');
   el('live').classList.toggle('expired',!!L.expired);
   const last=L.available?L.forecasts.reduce((a,x)=>x.day>a?x.day:a,''):'';
   html('liveCaveat',L.available?(L.expired?'<span class="flag warn">Expired</span> Every date in this run has passed, the last on '+date(last)+'. A new forecast needs the daily update. <a href="#guide">Why?</a> ':
@@ -58,9 +59,10 @@ function showForecast(){
   html('ahead',f?tr(cols,record.forecasts.map(p=>[p.h,money(p.values[k]),comp?money(p.values[comp]):colored(p.values[k]/p.base-1)])):'');
   if(f)el('ahead').querySelectorAll('tbody tr')[days.indexOf(settings.h)]?.classList.add('highlight');
   txt('issued',f?'Generated '+f.generated.slice(0,16).replace('T',' ')+' UTC. '+(f.generated.slice(0,10)>=f.day?'Target date already reached at generation. ':'')+'Research estimate from a fixed archive.':'A continuous 31-day price history is required at the cutoff.');
-  const m=score(k,settings.h);
+  const m=score(k,settings.h),worse=k!=='Persistence'&&+m.skill<=0;
+  modelOptions();
   txt('description',modelNames[k]||label(k)+' is a locked historical specification. See the model reference for its inputs and equation.');
-  txt('accuracy','Across '+Number(m.scored).toLocaleString()+' held-out cases at '+settings.h+' days, '+label(k)+' had log MAE '+Number(m.log_mae).toFixed(6)+' and '+percent(+m.skill)+' skill against persistence. '+(hasRange?'Coverage is an aggregate. Individual ranges may be very wide.':'Only RHM has calibrated ranges.'));
+  txt('accuracy','Study A held-out test (Jul 1 \u2013 Dec 16, 2026): across '+Number(m.scored).toLocaleString()+' cases at '+settings.h+' days, '+label(k)+' had log MAE '+Number(m.log_mae).toFixed(6)+' and '+percent(+m.skill)+' skill against persistence. '+(worse?'It did worse than assuming no change at this horizon and is shown for comparison only. ':'')+(hasRange?rangeNote(f):'Only RHM has calibrated ranges.'));
   el('notify').disabled=!f;
   showLive();
   paint();
@@ -88,6 +90,17 @@ function showHistory(){
   txt('add',holdings.some(p=>p.id===c.id)?'Edit holding':'Add to collection');
   showForecast();
 }
+const skillNote=(k,h)=>{const m=score(k,h);return k==='Persistence'||!m?'':Math.abs(+m.skill)<1e-10?' \u00b7 same as no change':+m.skill>0?' \u00b7 '+percent(+m.skill)+' at '+h+'D':' \u00b7 worse than no change at '+h+'D'};
+function modelOptions(){
+  for(const id of ['model','other'])for(const o of el(id).options)if(o.value)o.textContent=label(o.value)+skillNote(o.value,settings.h);
+}
+const priceBand=p=>p<1?'under 1':p<5?'1\u20135':p<25?'5\u201325':p<100?'25\u2013100':'100+';
+function rangeNote(f){
+  const g=research.groups||[],h=settings.h,c=record.card;
+  const hit=[['rarity',c.rarity],['price',priceBand(f.base)]].map(([k,v])=>g.find(x=>x.h===h&&x.factor===k&&x.group===v)).filter(Boolean);
+  return 'The 80% range was calibrated on all cards together, so it is not 80% for every kind of card.'+(hit.length?' Held-out coverage at '+h+' days: '+
+    hit.map(x=>(x.factor==='price'?(x.group==='under 1'?'cards under $1':'cards priced $'+x.group):x.group+' cards')+' '+rate(x.coverage)).join(', ')+'.':'');
+}
 function comparison(){
   html('other',item('','No comparison')+research.models.filter(k=>k!==settings.model).map(k=>item(k,label(k))).join(''));
   if(settings.other===settings.model)settings.other='';
@@ -111,11 +124,11 @@ function jump(id){
   closeSearch();el('query').value='';
   location.hash='explore/'+id;
 }
-function performance(){
+function showPerformance(){
   const split=el('period').value;
   const a=research[split].filter(r=>+r.horizon===analysisDays);
   const r=score('RHM',7),x=score('XGB',7);
-  txt('finding','At seven days, the historical RHM reduced held-out log error by '+rate(r.skill)+' versus persistence. Price-only XGBoost achieved '+rate(x.skill)+'. The graph contribution was statistically inconclusive. Neither outcome establishes trading profitability.');
+  txt('finding','At seven days, the historical RHM reduced held-out log error by '+rate(r.skill)+' versus persistence. Price-only XGBoost achieved '+rate(x.skill)+'. The two are close because the seven-day hybrid put almost all of its weight on one XGBoost model with graph and event inputs. The graph contribution was statistically inconclusive. Neither outcome establishes trading profitability.');
   const cal=research.coverage.find(c=>+c.horizon===analysisDays);
   txt('sample',Number(a[0].scored).toLocaleString()+' printing-date pairs · '+a[0].origins+' forecast dates · '+(split==='test'?'Held-out RHM interval coverage '+rate(cal.coverage)+' at nominal 80%':'Development period'));
   html('results',tr(['Model','Log MAE','USD MAE','USD RMSE','Direction','Skill'],a.map(m=>[safe(label(m.model)),(+m.log_mae).toFixed(8),money(+m.usd_mae),money(+m.usd_rmse),rate(m.direction),colored(Math.abs(+m.skill)<1e-10?0:+m.skill)])));
@@ -248,7 +261,7 @@ async function route(){
   if(page!=='explore')document.title={home:'Rarity Labs · Pokémon card price research',collection:'Collection · Rarity Labs',
     alerts:'Alerts · Rarity Labs',research:'Research · Rarity Labs',guide:'Guide · Rarity Labs'}[page];
   if(page==='home')return home();
-  if(page==='research')return performance();
+  if(page==='research')return showPerformance();
   if(page==='guide')return guide();
   if(page!=='explore')return redrawPersonal();
   const id=s!==undefined&&/^\d+$/.test(s)?+s:(cardId??research.default);
@@ -303,8 +316,8 @@ function initialize(){
   const setRange=r=>{settings.range=r;settings.zoom=null;paint()};
   segment('ranges',Object.keys(lookback),settings.range,setRange);
   segment('horizons',days,settings.h,h=>{settings.h=h;settings.zoom=null;showForecast()});
-  segment('researchDays',days,analysisDays,h=>{analysisDays=h;performance()});
-  el('period').onchange=performance;
+  segment('researchDays',days,analysisDays,h=>{analysisDays=h;showPerformance()});
+  el('period').onchange=showPerformance;
   el('reset').onclick=()=>setRange(settings.range);
   el('fit').onclick=()=>{segment('ranges',Object.keys(lookback),'All',setRange);setRange('All')};
   html('model',research.models.map(k=>item(k,label(k))).join(''));el('model').value=settings.model;

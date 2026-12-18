@@ -24,6 +24,7 @@ WEB=ROOT/'web'
 FINAL=ROOT/'data/final'
 SITE=ROOT/'site.local.json'
 PICTURES=ROOT/'data/card_images.json'
+SUBGROUPS=ROOT/'output/verification/subgroups.csv'
 PICTURE_BASE='https://tcgplayer-cdn.tcgplayer.com/product/'
 EMAIL=re.compile(r"[^@\s<>\"'?&#]+@[^@\s<>\"'?&#]+\.[A-Za-z]{2,}")
 DB=(ROOT/'data/history.sqlite').as_uri()+'?mode=ro'
@@ -44,6 +45,15 @@ def read(p):
 def rows(path):
     with path.open(encoding='utf8') as f:
         return list(csv.DictReader(f))
+
+
+def group_coverage(path=SUBGROUPS):
+    """Held-out RHM interval coverage by rarity, price band and quote activity, if the verification output exists."""
+    if not path.exists():
+        return []
+    return [dict(h=int(r['h']),factor=r['factor'],group=r['group'],cases=int(r['cases']),coverage=float(r['coverage']))
+            for r in rows(path) if r['period']=='test' and r['model']=='RHM' and r['coverage']
+            and r['factor'] in ('rarity','price','activity')]
 
 
 def digest(path):
@@ -95,7 +105,7 @@ class Archive:
         dev=ROOT/'data/research/experiments'
         self.report=dict(test=rows(FINAL/'results.csv'),validation=rows(dev/'validation.csv'),
                          paired=rows(FINAL/'paired_7d.csv'),coverage=rows(FINAL/'calibration.csv'),
-                         simulation=rows(FINAL/'simulation.csv'),models=self.models,lock=self.version,
+                         simulation=rows(FINAL/'simulation.csv'),groups=group_coverage(),models=self.models,lock=self.version,
                          dataset=self.dataset,anchor=self.end,default=self.default)
 
     def search(self,q):
