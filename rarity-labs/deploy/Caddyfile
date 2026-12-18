@@ -1,0 +1,27 @@
+# Caddy sits in front of the Python server, gets and renews the HTTPS certificate by itself,
+# and forwards requests to server.py on 127.0.0.1:8765.
+# Replace example.com with your domain everywhere in this file.
+#
+# Caddy keeps no access log unless a "log" line is added. Leave it out so visitors' searches
+# and collections, which travel in request addresses, are never recorded.
+
+example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8765
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Keep the site private until TCGplayer has agreed: only people with this name and password
+	# can open it. Make the password hash with:  caddy hash-password
+	# Then remove the # from the next three lines and reload Caddy.
+	# basic_auth {
+	# 	preview PASTE_THE_HASH_HERE
+	# }
+}
+
+www.example.com {
+	redir https://example.com{uri} permanent
+}

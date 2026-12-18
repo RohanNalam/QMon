@@ -1,0 +1,17 @@
+# One run of the daily update. Started by rarity-daily.timer; run it by hand with:
+#   sudo systemctl start rarity-daily
+[Unit]
+Description=Rarity Labs daily update
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=rarity
+WorkingDirectory=/srv/rarity/rarity-labs
+ExecStart=/srv/rarity/rarity-labs/.venv/bin/python daily.py
+TimeoutStartSec=2h
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true

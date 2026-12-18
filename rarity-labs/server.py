@@ -1,4 +1,8 @@
-"""Private local preview. Serve allowlisted assets and read-only research endpoints."""
+"""Rarity Labs web server. Serves allowlisted assets and read-only research endpoints.
+
+It listens on 127.0.0.1 only. On a public server a reverse proxy (deploy/Caddyfile) handles HTTPS and
+forwards requests here; set RARITY_PUBLIC_HOSTS to the domain names it should answer for.
+"""
 from contextlib import closing
 from functools import lru_cache
 import csv
@@ -24,12 +28,13 @@ PICTURE_BASE='https://tcgplayer-cdn.tcgplayer.com/product/'
 EMAIL=re.compile(r"[^@\s<>\"'?&#]+@[^@\s<>\"'?&#]+\.[A-Za-z]{2,}")
 DB=(ROOT/'data/history.sqlite').as_uri()+'?mode=ro'
 PORT=int(os.environ.get('RARITY_PORT','8765'))
+# Host names the server answers to: this computer, plus any public domain names (comma-separated).
+HOSTS={f'127.0.0.1:{PORT}',f'localhost:{PORT}'}|{h.strip().lower() for h in os.environ.get('RARITY_PUBLIC_HOSTS','').split(',') if h.strip()}
 SOURCE='TCGCSV historical archive'
 FILES={'/':(WEB/'index.html','text/html'),'/app.js':(WEB/'app.js','text/javascript'),
        '/styles.css':(WEB/'styles.css','text/css'),'/chart.js':(WEB/'chart.js','text/javascript'),
-       '/echarts.js':(WEB/'node_modules/echarts/dist/echarts.min.js','text/javascript'),
-       '/paper':(ROOT/'output/pdf/QMon-research.pdf','application/pdf'),
-       '/report':(ROOT/'output/research-status.html','text/html')}
+       '/echarts.js':(WEB/'node_modules/echarts/dist/echarts.min.js','text/javascript')}
+# The paper and the full research report are shared by email, so the site does not serve them.
 
 
 def read(p):
@@ -225,14 +230,23 @@ class Handler(BaseHTTPRequestHandler):
         # Owner details such as the contact address live in site.local.json, which git ignores,
         # so they never end up in the code repository. Format: site.example.json.
         try:
-            raw=json.loads(SITE.read_text(encoding='utf8'))
+            raw=json.loads(SITE.read_text(encoding='utf-8-sig'))
         except (OSError,ValueError):
             return {}
-        email=str(raw.get('contact_email','') if isinstance(raw,dict) else '').strip()
-        return dict(contact_email=email) if EMAIL.fullmatch(email) else {}
+        if not isinstance(raw,dict):
+            return {}
+        out={}
+        email=str(raw.get('contact_email','')).strip()
+        if EMAIL.fullmatch(email):
+            out['contact_email']=email
+        link=str(raw.get('abstract_url','')).strip()
+        parts=urlsplit(link)
+        if len(link)<=500 and parts.scheme=='https' and parts.netloc and not re.search(r'[\s"<>\\]',link):
+            out['abstract_url']=link
+        return out
 
     def do_GET(self):
-        if self.headers.get('Host') not in (f'127.0.0.1:{PORT}',f'localhost:{PORT}'):
+        if (self.headers.get('Host') or '').lower() not in HOSTS:
             return self.send_error(400)
         url=urlsplit(self.path)
         q=parse_qs(url.query,max_num_fields=1000) if len(url.query)<4096 and url.query.count('&')<8 else {}

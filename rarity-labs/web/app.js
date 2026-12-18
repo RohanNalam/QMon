@@ -227,11 +227,10 @@ async function guide(){
     row('Next forecast',s.next_forecast_day?date(s.next_forecast_day)+' at the earliest. The model needs 31 days of quotes in a row, and a lost day breaks the run.':'At the next daily update.')));
 }
 function home(){
-  const link=el('abstractLink');
-  visible('abstractSoon',!link.getAttribute('href'));link.hidden=!link.getAttribute('href');
   txt('homeFresh','Prices through '+date(research.anchor)+'.');
   get('/api/status').then(s=>{if(s.last_build&&s.last_build>research.anchor)txt('homeFresh','Prices through '+date(s.last_build)+', updated daily.')}).catch(()=>{});
   get('/api/site').then(s=>{
+    if(s.abstract_url){el('abstractLink').href=s.abstract_url;visible('abstractLink',true);visible('abstractSoon',false)}
     const m=s.contact_email;if(!m)return;
     el('paperMail').href='mailto:'+m+'?subject=Rarity%20Labs%20research%20paper%20request';
     const c=el('contactMail');c.href='mailto:'+m+'?subject=Rarity%20Labs%20site%20issue';c.textContent=m;

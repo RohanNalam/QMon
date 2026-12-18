@@ -1,0 +1,21 @@
+# The Rarity Labs website. Install: sudo cp deploy/rarity-site.service /etc/systemd/system/
+# Set your domain on the RARITY_PUBLIC_HOSTS line (the same one as in the Caddyfile).
+[Unit]
+Description=Rarity Labs website
+After=network.target
+
+[Service]
+User=rarity
+WorkingDirectory=/srv/rarity/rarity-labs
+Environment=RARITY_PORT=8765
+Environment=RARITY_PUBLIC_HOSTS=example.com
+ExecStart=/srv/rarity/rarity-labs/.venv/bin/python server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

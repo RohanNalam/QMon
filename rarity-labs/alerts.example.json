@@ -1,0 +1,11 @@
+{
+  "ntfy_topic": "rarity-labs-pick-a-long-random-name",
+  "heartbeat_url": "https://hc-ping.com/your-check-id",
+  "email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "username": "you@example.com",
+    "password": "an app password, not your normal password",
+    "to": "you@example.com"
+  }
+}

@@ -13,6 +13,8 @@ Steps, each written to data/prospective/daily.log and to the ledger's jobs table
 A recovered day keeps TCGCSV's own timestamp, records when it was actually downloaded and names the
 archive file as its source, so it stays distinguishable from a day collected live. Only prices are
 recovered. Forecasts are never made after the fact. Exit code 1 means a step failed; the next run retries.
+After each run alerts.py pings the heartbeat check, and on a failure sends the alerts set up in
+alerts.local.json. It runs on Windows (scheduled task) and Linux (systemd timer, see deploy/).
 """
 import os, sys
 from pathlib import Path
@@ -28,6 +30,7 @@ from email.utils import parsedate_to_datetime
 import py7zr
 from prospective.core import ROOT, connect, fetch, hashbytes, job, put, utc, write_once
 from ingest import items, money
+import alerts
 
 SITE = 'https://tcgcsv.com'
 FIRST = dt.date(2026, 12, 17)    # first day after the study archive
@@ -174,19 +177,40 @@ def update():
             return db.execute("SELECT detail FROM jobs WHERE job='maturity' ORDER BY started DESC LIMIT 1").fetchone()[0]
         step('score', failed, score)
     say('Update finished'+(' with failures: '+', '.join(failed) if failed else ''))
-    return 1 if failed else 0
+    return failed
+
+
+def take_lock(handle):
+    """Exclusive, non-blocking lock on Windows and Linux. False if another update holds it."""
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError:
+        return False
 
 
 def main():
-    import msvcrt
     ROOT.mkdir(parents=True, exist_ok=True)
     with (ROOT/'daily.lock').open('a+b') as lock:
-        try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError:
+        if not take_lock(lock):
             say('Another update is already running. Nothing done.')
             return 1
-        return update()
+        try:
+            failed = update()
+        except Exception as exc:
+            failed = ['update']
+            say('Update stopped:', type(exc).__name__, str(exc)[:300])
+            with (ROOT/'daily.log').open('a', encoding='utf8') as f:
+                traceback.print_exc(file=f)
+        sent = alerts.report(not failed, utc()[:10], failed, log=lambda m: say(m))
+        if sent:
+            say('Alerts sent:', ', '.join(sent))
+        return 1 if failed else 0
 
 
 if __name__ == '__main__':

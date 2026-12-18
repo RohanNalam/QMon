@@ -36,8 +36,8 @@
 <div class="subgrid homegrid">
 <article class="panel"><h2>The research</h2>
 <p>This app was built for the study <em>Do related Pokémon cards help forecast one another’s prices?</em> It asks whether knowing how similar cards are priced, such as cards from the same set or with the same Pokémon, improves a one-week price forecast.</p>
-<!-- Abstract link: put the address in href, delete the word hidden, and delete the "coming soon" line. -->
-<p><a id="abstractLink" class="button" href="" target="_blank" rel="noopener" hidden>Read the abstract ↗</a>
+<!-- The abstract link comes from abstract_url in site.local.json; until it is set, the "will go here" line shows. -->
+<p><a id="abstractLink" class="button" target="_blank" rel="noopener" hidden>Read the abstract ↗</a>
 <span id="abstractSoon" class="muted">A link to the abstract will go here.</span></p>
 </article>
 <article class="panel" id="paperPanel" hidden><h2>Get the full paper</h2>
@@ -79,7 +79,7 @@
 <section id="collection" hidden><div class="heading"><div><div class="eyebrow">Saved only in this browser</div><h1>Collection</h1></div><div class="row"><button id="saveCsv">Export holdings</button><button id="wipe">Delete my data</button></div></div>
 <div id="totals" class="stats"></div><article class="panel"><h2>Holdings</h2><p id="basis"></p><div id="positions"></div></article><div id="allocation" class="panel"></div></section>
 <section id="alerts" hidden><div class="heading"><div><div class="eyebrow">On-device rules</div><h1>Projection alerts</h1></div><button id="newRule" class="primary">New alert</button></div><div class="panel"><p id="alertNote"></p><div id="rules"></div></div></section>
-<section id="research" hidden><div class="heading"><div><div class="eyebrow">Experiment A, archived evaluation</div><h1>Research performance</h1></div><div class="row"><a class="button" href="/paper" target="_blank" rel="noopener">Manuscript PDF</a><a class="button" href="/report" target="_blank" rel="noopener">Complete report ↗</a></div></div>
+<section id="research" hidden><div class="heading"><div><div class="eyebrow">Experiment A, archived evaluation</div><h1>Research performance</h1></div></div>
 <div class="panel"><h2>What the results support</h2><p id="finding"></p><div class="row"><select id="period" aria-label="Evaluation period"><option value="test">Held-out · Jul 1 – Dec 16, 2026</option><option value="validation">Validation · Jan – Jun 2026</option></select><div id="researchDays" class="segment"></div></div><p id="sample"></p><div id="results"></div><p>Log MAE measures typical absolute error in log price changes. Skill measures the reduction in log MAE against an unchanged price. Direction counts unchanged prices as a third possible outcome. Errors weight each date equally. Direction counts cases.</p></div>
 <div class="subgrid"><article class="panel"><h2>Seven-day ablations</h2><p>Held-out RHM minus each reduced specification. Negative values favor the full inputs. The intervals use paired 14-day blocks.</p><div id="ablate"></div></article>
 <article class="panel"><h2>Simulated execution</h2><p id="economic"></p><p>Central assumptions include a 10% fee, 2% spread each way, $1.50 per sale, a three-day exit delay and four price changes in the prior month. Fills and volume are unknown.</p></article></div>

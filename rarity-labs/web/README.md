@@ -15,7 +15,6 @@ The preview reads the selected market quote from the TCGCSV historical archive, 
 | [/api/card?id=10662](http://127.0.0.1:8765/api/card?id=10662) | Printing metadata, other eligible finishes, history, events, separate projections and version identifiers |
 | [/api/basket?ids=10662](http://127.0.0.1:8765/api/basket?ids=10662) | Up to 100 comma-separated IDs, cutoff price, prior-week quote and projections |
 | [/api/research](http://127.0.0.1:8765/api/research) | Model names, run and dataset hashes, development and test scores, test intervals, paired contrasts and simulations |
-| [/report](http://127.0.0.1:8765/report) and [/paper](http://127.0.0.1:8765/paper) | Model reference and PDF manuscript |
 
 The common history envelope records currency, variant, source, cutoff, dataset and model version. Each history tuple contains ISO calendar day, USD price or null and the geometric market index. Dates have no intraday meaning. Missing prices stay null. Projection records carry horizon, anchor amount, target date and generation time in UTC. The values dictionary uses the stored model identifiers with price = anchor × exp(predicted log return). Only RHM includes lower80 and upper80. Ineligible printings return an empty forecast list. No model is fitted during a request.
 

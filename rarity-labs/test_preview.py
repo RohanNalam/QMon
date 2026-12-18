@@ -218,10 +218,34 @@ class PrivacyTests(unittest.TestCase):
                 self.assertEqual(h.site_settings(),{})
                 f.write_text('{"contact_email":" someone@example.org "}',encoding='utf8')
                 self.assertEqual(h.site_settings(),{'contact_email':'someone@example.org'})
+                f.write_text('{"abstract_url":"https://doi.org/10.1/abc","contact_email":"x"}',encoding='utf-8-sig')
+                self.assertEqual(h.site_settings(),{'abstract_url':'https://doi.org/10.1/abc'})
+                for link in ('http://doi.org/x','javascript:alert(1)','https://a.org/x y','https://'+'a'*600+'.org'):
+                    f.write_text(json.dumps({'abstract_url':link}),encoding='utf8')
+                    self.assertEqual(h.site_settings(),{},link)
                 for bad in ('"not an email"','{"contact_email":"a@b.org?cc=x@y.org"}','[1]','{'):
                     f.write_text(bad,encoding='utf8')
                     self.assertEqual(h.site_settings(),{},bad)
             finally:server.SITE=old
+    def test_paper_and_report_not_served(self):
+        from server import FILES
+        self.assertFalse({'/paper','/report'}&set(FILES))
+        self.assertTrue(all(str(path).startswith(str(Path('web').resolve())) or 'web' in path.parts for path,_ in FILES.values()))
+    def test_public_hosts(self):
+        import importlib, os, server
+        old=os.environ.get('RARITY_PUBLIC_HOSTS')
+        os.environ['RARITY_PUBLIC_HOSTS']=' RarityLabs.example , www.raritylabs.example '
+        try:
+            importlib.reload(server)
+            self.assertIn('raritylabs.example',server.HOSTS)
+            self.assertIn('www.raritylabs.example',server.HOSTS)
+            self.assertIn(f'127.0.0.1:{server.PORT}',server.HOSTS)
+            self.assertNotIn('evil.example',server.HOSTS)
+        finally:
+            if old is None:os.environ.pop('RARITY_PUBLIC_HOSTS',None)
+            else:os.environ['RARITY_PUBLIC_HOSTS']=old
+            importlib.reload(server)
+        self.assertEqual(server.HOSTS,{f'127.0.0.1:{server.PORT}',f'localhost:{server.PORT}'})
     def test_requests_not_logged(self):
         import io, contextlib
         from server import Handler
