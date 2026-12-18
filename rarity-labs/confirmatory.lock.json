@@ -1,0 +1,151 @@
+{
+  "locked_utc": "2026-12-18T00:56:17.481103+00:00",
+  "plan": {
+    "code": {
+      "study.lock.json": "634ccbb6fdba49e67edd9a2d8f1e5c2ba8c17b24e9b444fee3559977f0e0a52a",
+      "events.json": "4c1e4d454d234044e358eca97b4f5d05f76426646d55f6550ed2de46706f4f62",
+      "events_final.json": "c2307fcbcf3f91e68842302cedba66a9a414b3b6b9b6310503b5d8cfae69d7ad",
+      "financial.py": "7e447d2ec9df9efe90a9a82b7183648157486b965adbacb2e45332630e8f9714",
+      "network.py": "90f1e0a4959d511fff242666d40c69de6cadca4e07746b84f5f549c3fc4083ee",
+      "check_design.py": "9bac2f696a1b89336200e4bfdf1e340f409d7ef4a9438f9f70f97277b95636cb",
+      "research_models.py": "46146bd2bbd26e2e3ffcffbe5982082c0c130ffdee07b94fed07cfefb3b5af9b",
+      "run_research.py": "cba3e76218e7908f500305e213d5557027c2bb940b770401ef3c850d800ffeac",
+      "confirmatory.py": "b054a01b73859cfa641c211dfec8b8cddba83c658cc7d4ba0eedc0d827f04590",
+      "compare.py": "cfe5951a8a492f7ccef48465086de288e70c285fe1ceb8696a15ffd5f15c3310",
+      "economics.py": "bae462227cca7e45b7a2c73bbd7629d8b38d456b3dbfb2c110daf56a359d29b0",
+      "score.py": "925d6a4b760b67825d2481a599b70d31b6e38d7db7fd9ceae7bc8701f1dad6c3",
+      "study_lock.py": "00987a7c7797db89e9739a662915feeb9e350549796f8c8152a01b95d1347149",
+      "panel.py": "20839cc7ef98bdf67e06e14dbdf373ec1a60944dea8e14d3e3f58e25124c62a8",
+      "baselines.py": "d9b76fd8cfcf25b11213c16df8e6ac88817eea6e33ca11acfad43c694296c37b",
+      "cohort.json": "9c9e5ddeda90a04d94d0b52eb7d6bbb58fa34dcb27a90c39b6a94c16f06fadcf"
+    },
+    "parameters": {
+      "1": {
+        "weights": [
+          0.5007371708152537,
+          0.0,
+          8.673617379884035e-18,
+          5.551115123125783e-17,
+          0.49926282918474635
+        ],
+        "radius": 0.596687821737419,
+        "training_version": {
+          "numpy": "2.4.6",
+          "xgboost": "3.2.0",
+          "lightgbm": "4.7.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "pyarrow": "26.0.1"
+        },
+        "forecast_sha": "ba2d8656fd74f95fd21efbf99ef5c9ec2c8685edf9a9e2101d51ba6965043bbf"
+      },
+      "3": {
+        "weights": [
+          0.0,
+          0.0,
+          6.807997152253048e-19,
+          8.673617379884035e-18,
+          1.0
+        ],
+        "radius": 0.9783883541938089,
+        "training_version": {
+          "numpy": "2.4.6",
+          "xgboost": "3.2.0",
+          "lightgbm": "4.7.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "pyarrow": "26.0.1"
+        },
+        "forecast_sha": "a7e0e94b6c52b3ce04af2de355366c882da77fe2aa14d17f29dafe95ff1c3611"
+      },
+      "7": {
+        "weights": [
+          4.587155463038954e-17,
+          0.0,
+          8.685655776727317e-17,
+          4.892462303340839e-17,
+          0.9999999999999999
+        ],
+        "radius": 1.2718074941801534,
+        "training_version": {
+          "numpy": "2.4.6",
+          "xgboost": "3.2.0",
+          "lightgbm": "4.7.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "pyarrow": "26.0.1"
+        },
+        "forecast_sha": "f980c2c3a4bb6ada5aa9254aadf30f34807ee41726e6ac2c2d2a1553ae9ca0df"
+      },
+      "14": {
+        "weights": [
+          6.281755196420186e-17,
+          3.675068290368076e-19,
+          6.243926659560299e-18,
+          0.0,
+          0.9999999999999999
+        ],
+        "radius": 1.4480574042198195,
+        "training_version": {
+          "numpy": "2.4.6",
+          "xgboost": "3.2.0",
+          "lightgbm": "4.7.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "pyarrow": "26.0.1"
+        },
+        "forecast_sha": "8649a73559b75ea5d9acfe2c99f08916a33e70bdab77b2658848fa3051c783e6"
+      },
+      "30": {
+        "weights": [
+          6.807649398669226e-17,
+          0.012191436204098212,
+          4.24964106344638e-17,
+          3.8026163022181286e-17,
+          0.9878085637959015
+        ],
+        "radius": 1.8056814630338676,
+        "training_version": {
+          "numpy": "2.4.6",
+          "xgboost": "3.2.0",
+          "lightgbm": "4.7.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "pyarrow": "26.0.1"
+        },
+        "forecast_sha": "74a3d35ec8b0580678a222b7a4f853cbca526c64347287f01353e3ec6102115c"
+      }
+    },
+    "validation_scores": "755a5e11c0cf198c3499481699915e5a4ef2aa610ae8313dd82affe674b749b7",
+    "simulation": {
+      "low": [
+        0.05,
+        0.01,
+        1.0,
+        0,
+        1
+      ],
+      "central": [
+        0.1,
+        0.02,
+        1.5,
+        3,
+        4
+      ],
+      "stress": [
+        0.15,
+        0.05,
+        3.0,
+        7,
+        8
+      ]
+    },
+    "start": "2026-07-01",
+    "end": "2026-12-16",
+    "experiment": "A, retrospective, no prospective sentiment",
+    "comparison": "RHM minus RHM_no_graph, date-weighted absolute log error at 7 days",
+    "inference": "Paired 14-day moving block bootstrap; 28-day sensitivity; 12 Holm-adjusted sign tests",
+    "refitting": "Daily features, monthly fixed-rule expanding fit on matured labels only. No test tuning.",
+    "release": "Open aggregate scores only after all horizons finish."
+  }
+}

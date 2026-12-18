@@ -1,0 +1,13 @@
+# Settings that belong to this computer, not the project
+.claude/
+.env
+.env.*
+*.local.json
+desktop.ini
+Thumbs.db
+
+# Personal study notes; they repeat findings from the paper, which is shared by email.
+QMon-briefing.md
+
+# The original study proposal stays private.
+QMon-study.md

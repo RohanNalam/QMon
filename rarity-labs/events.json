@@ -1,0 +1,181 @@
+[
+  {
+    "expansion": "Temporal Forces",
+    "published": "2024-01-10",
+    "scheduled_release": "2024-03-22",
+    "group_id": 23381,
+    "entities": [
+      "Walking Wake",
+      "Iron Leaves"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Scarlet-VioletTemporal-Force",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Twilight Masquerade",
+    "published": "2024-03-14",
+    "scheduled_release": "2024-05-24",
+    "group_id": 23473,
+    "entities": [
+      "Ogerpon"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Scarlet-VioletTwilight-Masqu",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Shrouded Fable",
+    "published": "2024-05-16",
+    "scheduled_release": "2024-08-02",
+    "group_id": 23529,
+    "entities": [
+      "Pecharunt"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Scarlet-VioletShrouded-Fable",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Stellar Crown",
+    "published": "2024-06-27",
+    "scheduled_release": "2024-09-13",
+    "group_id": 23537,
+    "entities": [
+      "Terapagos",
+      "Hydrapple",
+      "Archaludon"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Scarlet-VioletStellar-Crown-",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Surging Sparks",
+    "published": "2024-08-22",
+    "scheduled_release": "2024-11-08",
+    "group_id": 23651,
+    "entities": [
+      "Pikachu"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Scarlet-VioletSurging-Sparks",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Prismatic Evolutions",
+    "published": "2024-11-01",
+    "scheduled_release": "2025-01-17",
+    "group_id": 23821,
+    "entities": [
+      "Eevee",
+      "Jolteon",
+      "Flareon",
+      "Vaporeon",
+      "Umbreon",
+      "Espeon",
+      "Leafeon",
+      "Glaceon",
+      "Sylveon"
+    ],
+    "url": "https://press.pokemon.com/en/New-Pokemon-Trading-Card-Game-Scarlet-VioletPrismatic-Evolutions-Expan",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Journey Together",
+    "published": "2025-01-09",
+    "scheduled_release": "2025-03-28",
+    "group_id": 24073,
+    "entities": [
+      "Zoroark",
+      "Clefairy",
+      "Bellibolt",
+      "Zacian"
+    ],
+    "url": "https://press.pokemon.com/en/Globally-Popular-Pokemon-Trading-Card-Game-Available-Soon-in-Latin-Ame",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Destined Rivals",
+    "published": "2025-03-24",
+    "scheduled_release": "2025-05-30",
+    "group_id": 24269,
+    "entities": [
+      "Ho-Oh",
+      "Garchomp",
+      "Mewtwo"
+    ],
+    "url": "https://press.pokemon.com/en/releases/MEDIA-ALERT-Team-Rocket-Is-Out-in-Full-Force-in-Upcoming-Release-of-Ne",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Mega Evolution",
+    "published": "2025-07-10",
+    "scheduled_release": "2025-09-26",
+    "group_id": 24380,
+    "entities": [
+      "Lucario",
+      "Gardevoir"
+    ],
+    "url": "https://press.pokemon.com/en/releases/MEDIA-ALERT-First-Expansion-of-New-Pokemon-Trading-Card-Game-Mega-Evol",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Phantasmal Flames",
+    "published": "2025-09-03",
+    "scheduled_release": "2025-11-14",
+    "group_id": 24448,
+    "entities": [
+      "Charizard",
+      "Gengar"
+    ],
+    "url": "https://press.pokemon.com/en/releases/MEDIA-ALERT-The-Pokemon-Trading-Card-Game-Heats-Up-with-New-Mega-Evolu",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Chaos Rising",
+    "published": "2026-03-12",
+    "scheduled_release": "2026-05-22",
+    "group_id": 24655,
+    "entities": [
+      "Greninja",
+      "Floette",
+      "Pyroar",
+      "Dragalge"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionChaos-Rising-E",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Perfect Order",
+    "published": "2026-03-27",
+    "scheduled_release": "2026-03-27",
+    "group_id": 24587,
+    "entities": [
+      "Zygarde",
+      "Starmie"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-Secret-Powers-Awaken-as-Pokemon-Trading-Card-Game-Mega-Evo",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Pitch Black",
+    "published": "2026-04-30",
+    "scheduled_release": "2026-07-17",
+    "group_id": null,
+    "entities": [
+      "Darkrai",
+      "Zeraora"
+    ],
+    "url": "https://press.pokemon.com/en/releases/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionPitch-Black-Ex",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  }
+]

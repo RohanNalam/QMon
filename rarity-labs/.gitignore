@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+cache/
+data/
+*.sqlite
+*.sqlite-journal
+*.csv
+*.audit.json
+.env
+*.log
+*.err
+*.sqlite-*
+web/node_modules/
+tmp/
+
+# Results the code generates from the price data. They are built from TCGplayer
+# prices, which are not ours to redistribute, and some files are too big for GitHub.
+output/
+
+# The paper is shared by email only.
+QMon-paper.md
+
+# Stray empty file left by an old command.
+/file

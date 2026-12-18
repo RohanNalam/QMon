@@ -1,0 +1,8 @@
+{
+  "excluded_rarities": ["common", "uncommon", "code card", "energy", "none", "unconfirmed"],
+  "require_holo": ["rare"],
+  "standard_energy": "^(?:Basic )?(?:Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy(?: \\(.*\\)| - .*)?$",
+  "exclude_name": "\\b(?:jumbo|oversized|booster box|booster pack|elite trainer box|code card)\\b",
+  "exclude_groups": [23095],
+  "overrides": {}
+}

@@ -1,0 +1,40 @@
+{
+  "sealed_utc": "2026-12-17T23:30:16.504906+00:00",
+  "design": {
+    "dataset": "9a5f4aff5793b45c40158c578539b3b4a0ebc87eba9840dddad0197c8549faef",
+    "cohort": "9c9e5ddeda90a04d94d0b52eb7d6bbb58fa34dcb27a90c39b6a94c16f06fadcf",
+    "baseline": "b428760eab546eb8c71ca44855a336ee052c68c738e81a2c0b9916fb4fd5be11",
+    "train": [
+      "2024-02-08",
+      "2025-12-31"
+    ],
+    "validation": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "holdout": [
+      "2026-07-01",
+      "2026-12-16"
+    ],
+    "horizons": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "primary_horizon": 7,
+    "primary_loss": "equal-date mean absolute log return error",
+    "evaluation": "daily rolling origin, monthly refit, outcomes strictly before fit date",
+    "primary_contrast": "RHM versus RHM without network on matched pairs",
+    "restrictions": "No test scoring until final model, ablations, calibration and economics are frozen. No test tuning.",
+    "sentiment": "Only features available by origin. Keep prospective sentiment separate from retrospective comparisons."
+  },
+  "guards": {
+    "panel.py": "20839cc7ef98bdf67e06e14dbdf373ec1a60944dea8e14d3e3f58e25124c62a8",
+    "cohort.json": "9c9e5ddeda90a04d94d0b52eb7d6bbb58fa34dcb27a90c39b6a94c16f06fadcf",
+    "baselines.py": "d9b76fd8cfcf25b11213c16df8e6ac88817eea6e33ca11acfad43c694296c37b",
+    "score.py": "925d6a4b760b67825d2481a599b70d31b6e38d7db7fd9ceae7bc8701f1dad6c3",
+    "study_lock.py": "00987a7c7797db89e9739a662915feeb9e350549796f8c8152a01b95d1347149"
+  }
+}

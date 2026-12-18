@@ -1,0 +1,40 @@
+[
+  {
+    "expansion": "30th Celebration",
+    "published": "2026-09-16",
+    "scheduled_release": "2026-09-16",
+    "group_id": 24722,
+    "entities": [
+      "Pikachu"
+    ],
+    "url": "https://press.pokemon.com/en/Pokemon-TCG-30th-Celebration",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Delta Reign",
+    "published": "2026-11-06",
+    "scheduled_release": "2026-11-06",
+    "group_id": 24831,
+    "entities": [
+      "Rayquaza"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-Legendary-Pokemon-Mega-Rayquaza-ex-Descends-into-Battle-in",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  },
+  {
+    "expansion": "Flowing Fists",
+    "published": "2026-11-19",
+    "scheduled_release": "2027-02-06",
+    "group_id": 24955,
+    "entities": [
+      "Lucario",
+      "Garchomp",
+      "Absol"
+    ],
+    "url": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+    "collected": "2026-12-17",
+    "basis": "retrospective public notice"
+  }
+]

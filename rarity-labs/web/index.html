@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rarity Labs · Pokémon market research</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/echarts.js"></script>
+<script defer src="/chart.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="frame bar">
+<a class="brand" href="#home" aria-label="Rarity Labs home">Rarity Labs</a>
+<nav><a href="#explore">Explorer</a><a href="#collection">Collection</a><a href="#alerts">Alerts <span id="badge"></span></a><a href="#research">Research</a><a href="#guide">Guide</a></nav>
+<div class="search"><svg viewBox="0 0 20 20" width="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" autocomplete="off" placeholder="Find a card, number or set" aria-label="Search the card archive"><div id="matches" hidden></div></div>
+<button id="theme" title="Switch between light and dark" aria-label="Switch color scheme">◑</button>
+</div></header>
+<main class="frame">
+<div id="status" role="status">Reading the research archive…</div>
+<p id="hint" hidden>New here? The <a href="#guide">guide</a> explains the chart, the numbers and what the site can’t tell you. <button id="hideHint" aria-label="Dismiss this note">×</button></p>
+<section id="home" hidden>
+<div class="hero">
+<div class="eyebrow">Pokémon card price research</div>
+<h1>Rarity Labs</h1>
+<p class="lead">Daily TCGplayer prices for 15,513 English Pokémon card printings, going back to February 2024, with price forecasts from a research study and a plain record of how well they did.</p>
+<div class="row"><a class="button primary" href="#explore">Open the Explorer</a><a class="button" href="#guide">How to use it</a><a class="button" href="#research">See the results</a></div>
+<p id="homeFresh"></p>
+</div>
+<h2 class="rulehead">How it works</h2>
+<ol class="how">
+<li><strong>Collect</strong>Each day the site downloads TCGplayer’s reference price for every card from TCGCSV. The history starts on February 8, 2024.</li>
+<li><strong>Forecast</strong>Models estimate where each price will be 1 to 30 days ahead, with a range of likely outcomes. One set of forecasts was frozen on December 16, 2026 for the study. A live model makes a new one every day.</li>
+<li><strong>Check</strong>Each forecast is scored once its date arrives, against simply assuming the price stays the same. The best models cut error by about 2% at one week. Most card prices barely move, so most forecasts stay close to flat.</li>
+</ol>
+<div class="subgrid homegrid">
+<article class="panel"><h2>The research</h2>
+<p>This app was built for the study <em>Do related Pokémon cards help forecast one another’s prices?</em> It asks whether knowing how similar cards are priced, such as cards from the same set or with the same Pokémon, improves a one-week price forecast.</p>
+<!-- Abstract link: put the address in href, delete the word hidden, and delete the "coming soon" line. -->
+<p><a id="abstractLink" class="button" href="" target="_blank" rel="noopener" hidden>Read the abstract ↗</a>
+<span id="abstractSoon" class="muted">A link to the abstract will go here.</span></p>
+</article>
+<article class="panel" id="paperPanel" hidden><h2>Get the full paper</h2>
+<p>The full paper is available by email. Tell me who you are and what you’d like to use it for, and I’ll send you a copy.</p>
+<p><a id="paperMail" class="button primary">Email me for the paper</a></p>
+</article>
+</div>
+<!-- The contact address comes from site.local.json (kept off GitHub); these stay hidden without one. -->
+<p class="contact" id="contactLine" hidden>Questions, or something on the site not working? Email me at <a id="contactMail"></a>.</p>
+</section>
+<section id="explore" hidden>
+<div class="heading"><div class="titleblock"><a id="cardPic" class="cardpic" target="_blank" rel="noopener noreferrer" title="Open a larger picture" hidden><img id="cardImage" alt="" referrerpolicy="no-referrer" width="200" height="279"></a><div><div class="eyebrow" id="group"></div><h1 id="title"></h1><div class="row"><select id="printing" aria-label="Printing"></select><span id="rarity"></span><span>Condition unavailable</span></div></div></div>
+<div class="row"><button id="notify">Set alert</button><button id="add" class="primary">Add to collection</button></div></div>
+<div class="layout"><article class="panel history">
+<div class="topline"><div><span class="caption">Market quote · USD</span><div class="row"><strong id="price"></strong><b id="change"></b></div><small id="asof"></small></div>
+<div class="row tools">
+<details><summary>Indicators</summary><div class="menu" id="indicators"></div></details>
+<details><summary>Export</summary><div class="menu" id="export"><button>PNG</button><button>SVG</button><button>CSV</button><button>Print / PDF</button></div></details>
+</div></div>
+<div class="controls"><div id="ranges" class="segment"></div><div class="row"><span>Forecast</span><div id="horizons" class="segment"></div></div></div>
+<div id="legend" class="legend"></div>
+<div id="graph" role="img" aria-label="Interactive daily prices and stored forecast estimates"></div>
+<div class="lower"><span id="rangeStats"></span><div><button id="reset">Reset zoom</button><button id="fit">Fit all</button></div></div>
+</article>
+<aside class="panel">
+<div class="eyebrow">Archived projection</div>
+<div class="forecastPrice"><strong id="estimate"></strong><b id="growth"></b></div>
+<div id="target"></div>
+<label>Forecast model<select id="model"></select></label><label>Compare with<select id="other"></select></label>
+<div id="interval"></div>
+<div id="ahead"></div>
+<small id="issued"></small>
+</aside></div>
+<article class="panel live" id="live"><div class="topline"><div><div class="eyebrow">Live forecast, RHM v2 (experimental)</div><h2 id="liveTitle"></h2></div><small id="liveStamp"></small></div>
+<div class="liveGrid"><div id="liveNumbers"></div><div><p id="liveQuote"></p><p id="liveEvidence"></p><p id="liveCaveat"></p></div></div></article>
+<div class="subgrid"><article class="panel"><h2>Expansion timeline</h2><p>Selected official notices and releases. Price changes show timing only.</p><div id="events"></div></article>
+<article class="panel"><h2>About these estimates</h2><p id="description"></p><p id="accuracy"></p><a href="#research">View the full model comparison →</a></article></div>
+</section>
+<section id="collection" hidden><div class="heading"><div><div class="eyebrow">Saved only in this browser</div><h1>Collection</h1></div><div class="row"><button id="saveCsv">Export holdings</button><button id="wipe">Delete my data</button></div></div>
+<div id="totals" class="stats"></div><article class="panel"><h2>Holdings</h2><p id="basis"></p><div id="positions"></div></article><div id="allocation" class="panel"></div></section>
+<section id="alerts" hidden><div class="heading"><div><div class="eyebrow">On-device rules</div><h1>Projection alerts</h1></div><button id="newRule" class="primary">New alert</button></div><div class="panel"><p id="alertNote"></p><div id="rules"></div></div></section>
+<section id="research" hidden><div class="heading"><div><div class="eyebrow">Experiment A, archived evaluation</div><h1>Research performance</h1></div><div class="row"><a class="button" href="/paper" target="_blank" rel="noopener">Manuscript PDF</a><a class="button" href="/report" target="_blank" rel="noopener">Complete report ↗</a></div></div>
+<div class="panel"><h2>What the results support</h2><p id="finding"></p><div class="row"><select id="period" aria-label="Evaluation period"><option value="test">Held-out · Jul 1 – Dec 16, 2026</option><option value="validation">Validation · Jan – Jun 2026</option></select><div id="researchDays" class="segment"></div></div><p id="sample"></p><div id="results"></div><p>Log MAE measures typical absolute error in log price changes. Skill measures the reduction in log MAE against an unchanged price. Direction counts unchanged prices as a third possible outcome. Errors weight each date equally. Direction counts cases.</p></div>
+<div class="subgrid"><article class="panel"><h2>Seven-day ablations</h2><p>Held-out RHM minus each reduced specification. Negative values favor the full inputs. The intervals use paired 14-day blocks.</p><div id="ablate"></div></article>
+<article class="panel"><h2>Simulated execution</h2><p id="economic"></p><p>Central assumptions include a 10% fee, 2% spread each way, $1.50 per sale, a three-day exit delay and four price changes in the prior month. Fills and volume are unknown.</p></article></div>
+</section>
+<section id="guide" hidden><div class="heading"><div><div class="eyebrow">For new users</div><h1>How to use Rarity Labs</h1></div></div>
+<p class="lead">Rarity Labs shows how TCGplayer’s reference prices for Pokémon cards moved between February 8, 2024 and December 16, 2026, and what several forecasting models expected next. It is a research project. It does not tell you what to buy or sell.</p>
+<div class="guideGrid">
+<article class="panel"><h2>Getting started</h2><ol class="steps">
+<li><strong>Find a card.</strong> Type a name, card number or set into the search box at the top, then choose a result. If a card was printed in more than one finish, pick it from the menu under the title (Holofoil, Reverse Holofoil and so on).</li>
+<li><strong>Read the chart.</strong> The blue line is the TCGplayer market quote for each day. Quotes up to December 16, 2026 come from the study archive; a dashed line marks where it ends, and later days come from the daily update. The shaded area on the right, marked <em>Projection</em>, starts after the latest quote. Hover over the chart to see exact values. Drag to move along the timeline. Hold Ctrl and scroll to zoom in or out.</li>
+<li><strong>Choose how far ahead to look.</strong> The <em>Forecast</em> buttons, 1D to 30D, set the number of days. The column on the right gives the estimate for that day, with a table for 1, 3, 7, 14 and 30 days.</li>
+<li><strong>Compare models.</strong> Pick a forecast model, and a second one under <em>Compare with</em> if you want both on the chart. <em>Indicators</em> turns extra layers on and off, such as moving averages, event markers and the archived 80% range.</li>
+<li><strong>Keep track of cards.</strong> <em>Add to collection</em> records how many copies you have and what you paid. <em>Set alert</em> flags a card when a model’s estimate crosses a price or percentage you choose. Both are saved in this browser only, and nobody else can see them. Alerts are checked when you open the site, not sent anywhere.</li>
+<li><strong>See how good the models are.</strong> The <a href="#research">Research</a> page compares every model on dates they never saw during development.</li>
+</ol></article>
+<aside class="panel" id="freshness" aria-live="polite"><h2>Is it up to date?</h2><p id="freshState">Checking…</p><dl id="freshFacts" class="facts"></dl></aside>
+</div>
+<div class="subgrid">
+<article class="panel"><h2>What the numbers mean</h2><dl class="terms">
+<dt>Market quote</dt><dd>TCGplayer’s reference price for that printing on that day, in US dollars, as published by TCGCSV. It is not the price of any particular sale, and it does not change with condition or grading.</dd>
+<dt>Archived projection</dt><dd>Estimates made once, from quotes up to December 16, 2026. They are kept exactly as they were made and never change.</dd>
+<dt>Live forecast (RHM v2)</dt><dd>An experimental model that makes a fresh forecast from each day’s new quotes. It is only as recent as the last daily update.</dd>
+<dt>Median</dt><dd>The middle estimate. The model thinks the quote is as likely to end up above it as below it.</dd>
+<dt>80% range</dt><dd>The quote should land inside this range about 8 times in 10. For the live forecast this hasn’t been checked against real outcomes yet.</dd>
+<dt>Chance higher</dt><dd>The model’s probability that the quote will be above its current value on that date.</dd>
+<dt>Stale quote</dt><dd>The quote has barely moved recently. Forecasts for these cards stay close to flat, which is the expected result, not a fault.</dd>
+<dt>Skill</dt><dd>On the Research page: how much less error a model made than simply assuming the price stays the same. 2% means 2% less error.</dd>
+</dl></article>
+<article class="panel"><h2>What it can’t tell you</h2><ul class="plain">
+<li>Whether a card is worth buying. In a simulated test, trading on the Rarity Hybrid Model’s forecasts turned $1,000 into $769.39 after fees.</li>
+<li>What a card in a specific condition or grade will sell for, or how many copies are selling.</li>
+<li>Sudden jumps from news, reprints or tournament results. Most forecasts are close to flat because most quotes stay flat from one week to the next.</li>
+</ul>
+<h2>Your data stays yours</h2>
+<p>Your collection and alerts are saved only in this browser, on your device. They are never sent to the site or stored on it, and no other visitor can see or change them. Clearing your browser’s data deletes them. Card pictures load straight from TCGplayer’s image server, which, like any image host, can see which pictures your browser asks for. <em>Export holdings</em> on the Collection page saves a copy, and <em>Delete my data</em> removes everything, which is worth doing on a shared computer.</p>
+<h2>Keeping up to date</h2>
+<p>New prices are added once a day. The archive, from February 8, 2024 to December 16, 2026, never changes. The live forecast is refreshed with each day’s prices. If an update is missed, the dates in the latest forecast pass one by one, and after 30 days the live panel is marked <em>Expired</em>. Missed days are filled in from TCGCSV’s archive at the next update. The box above shows where things stand right now.</p></article>
+</div>
+</section>
+<footer><span>TCGplayer reference prices via TCGCSV · Card pictures from TCGplayer · USD · No condition or trade volume data</span><span id="vintage"></span><span class="owners">Not affiliated with or endorsed by TCGplayer, The Pokémon Company, Nintendo, Creatures or GAME FREAK. Card pictures belong to their owners.</span></footer>
+</main>
+<dialog id="editor"><form id="form"><div class="heading"><h2 id="action"></h2><button type="button" id="cancel" aria-label="Close dialog">×</button></div><p id="chosen"></p><div id="fields"></div><p id="error" role="alert"></p><button class="primary" type="submit">Save</button></form></dialog>
+</body></html>
